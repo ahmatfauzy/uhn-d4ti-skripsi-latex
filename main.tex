@@ -1,0 +1,21 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\input{config/preamble}
+\input{config/metadata}
+
+\begin{document}
+\selectlanguage{indonesian}
+\input{frontmatter/frontmatter}
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\include{chapters/01-pendahuluan}
+\include{chapters/02-tinjauan-pustaka}
+\include{chapters/03-metode-penelitian}
+\include{chapters/04-hasil-dan-pembahasan}
+\include{chapters/05-penutup}
+
+\printbibliography[heading=bibintoc,title={Daftar Pustaka}]
+\appendix
+\include{appendices/lampiran}
+\end{document}
