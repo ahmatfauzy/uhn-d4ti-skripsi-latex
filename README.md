@@ -27,6 +27,8 @@ sudo apt install latexmk texlive-xetex texlive-latex-extra texlive-bibtex-extra 
 
 Kompilasi dari root proyek dengan `make`. Hasil PDF terbaru selalu disimpan/ditimpa di `sample/main.pdf`; berkas sementara LaTeX berada di `.build/`. `make clean` membersihkan berkas sementara dan mempertahankan PDF contoh terakhir. Build manual: `latexmk -xelatex -interaction=nonstopmode -file-line-error main.tex`.
 
+Template ini menghasilkan PDF. Pedoman lama juga menyebut berkas DOC; konfirmasikan kebutuhan itu kepada program studi karena konversi DOC tidak disediakan oleh template ini. Jurnal Tugas Akhir merupakan dokumen terpisah dan tidak termasuk naskah ini.
+
 
 ## Mulai mengisi
 
@@ -74,7 +76,7 @@ Setelah menulis atau mengubah isi, jalankan `make` dari root proyek. Buka `sampl
 
 ## Catatan format
 
-Ukuran A4, margin kiri/atas 4 cm dan kanan/bawah 3 cm, font 12 pt, indentasi 1 cm, spasi ganda, nomor bab Romawi, subbab/ilustrasi/persamaan Arab per bab, dan referensi IEEE numerik dikonfigurasi sesuai pedoman. Font bebas TeX Gyre Termes dan TeX Gyre Cursor digunakan sebagai padanan yang tersedia lintas sistem; font proprietary Times New Roman/Courier New tidak dibundel. Logo yang disediakan bernama `.jpg`, namun kontennya PNG; aturan graphicx menangani format aktual tersebut.
+Ukuran A4, margin kiri/atas 4 cm dan kanan/bawah 3 cm, font 12 pt, indentasi 1 cm, spasi ganda, nomor bab Romawi, subbab/ilustrasi/persamaan Arab per bab, dan referensi IEEE numerik dikonfigurasi sesuai pedoman. Font bebas TeX Gyre Termes dan TeX Gyre Cursor digunakan sebagai padanan yang tersedia lintas sistem; font proprietary Times New Roman/Courier New tidak dibundel. Logo PNG yang disediakan berada di `assets/uhn-logo.png`.
 
 Daftar tabel dan gambar dibuat dari caption LaTeX; daftar lampiran dibuat dari entri `\entriLampiran{...}`. Logo bersumber dari `assets/uhn-logo.png`. Jangan mengisi nama atau tanda tangan pembimbing/penguji, tanggal, hasil kelulusan, maupun metadata pustaka dengan data rekaan. Periksa keluaran PDF secara visual sebelum penyerahan.
 
