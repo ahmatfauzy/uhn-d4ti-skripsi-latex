@@ -8,19 +8,25 @@
 \setcounter{page}{1}
 \pagestyle{frontpages}
 \input{frontmatter/halaman-judul}
+% The report class resets the page counter when a titlepage ends.
+% The title page has already displayed Roman numeral i, so continue at ii.
+\setcounter{page}{2}
 \input{frontmatter/pernyataan}
 \input{frontmatter/rekomendasi}
 \input{frontmatter/pengesahan}
 \input{frontmatter/abstrak}
 \input{frontmatter/kata-pengantar}
 \clearpage
+\renewcommand{\cftaftertoctitle}{\hfill\par\nobreak\vspace{1em}\noindent\hfill\textbf{Halaman}}
 \tableofcontents
 \clearpage
-\addcontentsline{toc}{chapter}{DAFTAR TABEL}
+\phantomsection
 \listoftables
+\addcontentsline{toc}{chapter}{DAFTAR TABEL}
 \clearpage
-\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
+\phantomsection
 \listoffigures
+\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
 \clearpage
 \input{frontmatter/daftar-lampiran}
 
