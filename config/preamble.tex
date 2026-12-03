@@ -18,6 +18,7 @@
 \usepackage{caption}
 \usepackage{listings}
 \usepackage{csquotes}
+\DeclareQuoteStyle{indonesian}{“}{”}{‘}{’}
 \usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
 \ExecuteBibliographyOptions{maxnames=3,minnames=1}
 \DeclareLanguageMapping{indonesian}{english}
@@ -28,7 +29,8 @@
 \usepackage{pdfpages}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 
-\captionsetup{font=normalsize,labelfont=normalfont,textfont=normalfont,labelsep=space,skip=6pt}
+\DeclareCaptionFont{singlespacing}{\setstretch{1}}
+\captionsetup{font={normalsize,singlespacing},labelfont=normalfont,textfont=normalfont,labelsep=space,skip=6pt}
 \renewcommand{\figurename}{Gambar}
 \renewcommand{\tablename}{Tabel}
 \renewcommand{\contentsname}{DAFTAR ISI}
@@ -39,6 +41,11 @@
 \setlocalecaption{indonesian}{listfigure}{DAFTAR GAMBAR}
 \setlocalecaption{indonesian}{contents}{DAFTAR ISI}
 \newlistof{lampiranentry}{loa}{DAFTAR LAMPIRAN}
+% Keep all preliminary-list headings at the guideline's 12 pt text size.
+\renewcommand{\cfttoctitlefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\cftlottitlefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\cftloftitlefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\cftloatitlefont}{\normalfont\normalsize\bfseries}
 \newcommand{\entriLampiran}[1]{\addcontentsline{loa}{lampiranentry}{#1}}
 \newcommand{\MulaiLampiran}[2]{%
   \clearpage\setcounter{page}{1}%
@@ -62,7 +69,7 @@
 \captionsetup[figure]{justification=centering,singlelinecheck=true}
 \captionsetup[table]{justification=raggedright,singlelinecheck=false}
 \lstset{basicstyle=\ttfamily\fontsize{10}{12}\selectfont,breaklines=true,columns=fullflexible,keepspaces=true}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{3em}
 
 \AtBeginBibliography{\singlespacing}
 \newenvironment{kutipanpanjang}
