@@ -1,10 +1,12 @@
-\usepackage[a4paper,left=4cm,top=4cm,right=3cm,bottom=3cm,includeheadfoot]{geometry}
+\usepackage[a4paper,left=4cm,top=4cm,right=3cm,bottom=3cm,headheight=15pt,headsep=10pt]{geometry}
 \usepackage{fontspec}
 % Font bebas yang mendekati Times New Roman dan Courier New.
 % Font lisensi proprietary tidak dibundel dalam repo.
 \setmainfont{TeX Gyre Termes}
 \setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
-\usepackage[english]{babel}
+\usepackage[provide=*]{babel}
+\babelprovide[main,import]{indonesian}
+\babelprovide[import]{english}
 \usepackage{setspace}
 \doublespacing
 \setlength{\parindent}{1cm}
@@ -17,6 +19,7 @@
 \usepackage{listings}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\ExecuteBibliographyOptions{maxnames=3,minnames=1}
 \addbibresource{bibliography/references.bib}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
@@ -31,6 +34,8 @@
 \renewcommand{\listfigurename}{DAFTAR GAMBAR}
 \renewcommand{\listtablename}{DAFTAR TABEL}
 \renewcommand{\bibname}{DAFTAR PUSTAKA}
+\setlocalecaption{indonesian}{listtable}{DAFTAR TABEL}
+\setlocalecaption{indonesian}{listfigure}{DAFTAR GAMBAR}
 \newlistof{lampiranentry}{loa}{DAFTAR LAMPIRAN}
 \newcommand{\entriLampiran}[1]{\addcontentsline{loa}{lampiranentry}{#1}}
 \newcommand{\MulaiLampiran}[2]{%
@@ -38,6 +43,7 @@
   \renewcommand{\thepage}{#1-\arabic{page}}%
   \pagestyle{chapterpages}%
   \phantomsection\chapter*{LAMPIRAN #1: #2}%
+  \addcontentsline{toc}{chapter}{LAMPIRAN #1: #2}%
   \entriLampiran{Lampiran #1: #2}%
 }
 \renewcommand{\thechapter}{\Roman{chapter}}
@@ -54,6 +60,18 @@
 \captionsetup[figure]{justification=centering,singlelinecheck=true}
 \captionsetup[table]{justification=raggedright,singlelinecheck=false}
 \lstset{basicstyle=\ttfamily\fontsize{10}{12}\selectfont,breaklines=true,columns=fullflexible,keepspaces=true}
+\setlength{\emergencystretch}{2em}
+
+\let\templateTableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{{\singlespacing\templateTableofcontents}}
+\let\templateListoftables\listoftables
+\renewcommand{\listoftables}{{\singlespacing\templateListoftables}}
+\let\templateListoffigures\listoffigures
+\renewcommand{\listoffigures}{{\singlespacing\templateListoffigures}}
+\AtBeginBibliography{\singlespacing}
+\newenvironment{kutipanpanjang}
+  {\begin{quotation}\singlespacing}
+  {\end{quotation}}
 
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\centering}
