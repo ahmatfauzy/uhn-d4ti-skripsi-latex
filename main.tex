@@ -13,9 +13,15 @@
 \input{frontmatter/pengesahan}
 \input{frontmatter/abstrak}
 \input{frontmatter/kata-pengantar}
+\clearpage
 \tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{DAFTAR TABEL}
 \listoftables
+\clearpage
+\addcontentsline{toc}{chapter}{DAFTAR GAMBAR}
 \listoffigures
+\clearpage
 \input{frontmatter/daftar-lampiran}
 
 \clearpage
@@ -28,6 +34,10 @@
 \input{chapters/04-perancangan-desain}
 \input{chapters/05-hasil-pembahasan}
 \input{chapters/06-penutup}
-\printbibliography[heading=bibintoc,title={DAFTAR PUSTAKA}]
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\chapter*{DAFTAR PUSTAKA}
+\printbibliography[heading=none]
 \input{appendices/lampiran}
 \end{document}

@@ -20,6 +20,7 @@
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
 \ExecuteBibliographyOptions{maxnames=3,minnames=1}
+\DeclareLanguageMapping{indonesian}{english}
 \addbibresource{bibliography/references.bib}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
@@ -36,6 +37,7 @@
 \renewcommand{\bibname}{DAFTAR PUSTAKA}
 \setlocalecaption{indonesian}{listtable}{DAFTAR TABEL}
 \setlocalecaption{indonesian}{listfigure}{DAFTAR GAMBAR}
+\setlocalecaption{indonesian}{contents}{DAFTAR ISI}
 \newlistof{lampiranentry}{loa}{DAFTAR LAMPIRAN}
 \newcommand{\entriLampiran}[1]{\addcontentsline{loa}{lampiranentry}{#1}}
 \newcommand{\MulaiLampiran}[2]{%
@@ -62,16 +64,15 @@
 \lstset{basicstyle=\ttfamily\fontsize{10}{12}\selectfont,breaklines=true,columns=fullflexible,keepspaces=true}
 \setlength{\emergencystretch}{2em}
 
-\let\templateTableofcontents\tableofcontents
-\renewcommand{\tableofcontents}{{\singlespacing\templateTableofcontents}}
-\let\templateListoftables\listoftables
-\renewcommand{\listoftables}{{\singlespacing\templateListoftables}}
-\let\templateListoffigures\listoffigures
-\renewcommand{\listoffigures}{{\singlespacing\templateListoffigures}}
 \AtBeginBibliography{\singlespacing}
 \newenvironment{kutipanpanjang}
   {\begin{quotation}\singlespacing}
   {\end{quotation}}
+\makeatletter
+\let\templateStartToc\@starttoc
+\renewcommand{\@starttoc}[1]{%
+  \begingroup\singlespacing\templateStartToc{#1}\endgroup}
+\makeatother
 
 \titleformat{\chapter}[display]
   {\normalfont\bfseries\centering}
