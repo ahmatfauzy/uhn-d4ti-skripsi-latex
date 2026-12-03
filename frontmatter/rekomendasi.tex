@@ -4,7 +4,7 @@ Pembimbing memberikan rekomendasi kepada mahasiswa berikut:\par
 \noindent\begingroup
 \renewcommand{\arraystretch}{1.3}
 \begin{singlespace}
-\begin{tabular}{@{}l@{\quad}p{0.62\textwidth}@{}}
+\begin{tabular}{@{}l@{\quad}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
 Nama: & \NamaMahasiswa\\
 NIM: & \NIM\\
 Program Studi: & \ProgramStudi\\
@@ -13,7 +13,10 @@ Judul Tugas Akhir: & \JudulSkripsi
 \end{singlespace}
 \endgroup
 
-Mahasiswa tersebut telah dinyatakan selesai melaksanakan bimbingan dan dapat mengikuti Ujian Tugas Akhir pada Tahun Akademik \TahunAkademik.
+{\raggedright
+\setlength{\parindent}{1cm}
+Mahasiswa tersebut telah dinyatakan selesai melaksanakan bimbingan dan dapat mengikuti Ujian Tugas Akhir pada Tahun Akademik \TahunAkademik.\par
+}
 
 \begin{flushright}
 \Kota, \TanggalRekomendasi

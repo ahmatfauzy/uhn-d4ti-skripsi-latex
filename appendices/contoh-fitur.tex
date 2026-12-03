@@ -1,0 +1,47 @@
+% Hanya untuk menampilkan fitur template pada sample/main.pdf.
+% Hapus \input{appendices/contoh-fitur} dari main.tex sebelum menyusun naskah final.
+\MulaiLampiran{B}{Contoh Fitur LaTeX (Hapus Sebelum Naskah Final)}
+
+\section*{Contoh Sitasi}
+Kalimat ini hanya menunjukkan pemanggilan sitasi dan Daftar Pustaka: buku panduan LaTeX oleh Leslie Lamport diterbitkan sebagai edisi kedua pada 1994 \cite{lamport1994}.
+
+\section*{Contoh Gambar}
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][1.2cm][c]{0.22\textwidth}{\centering Data Masukan}}
+  \quad$\longrightarrow$\quad
+  \fbox{\parbox[c][1.2cm][c]{0.22\textwidth}{\centering Pengolahan}}
+  \quad$\longrightarrow$\quad
+  \fbox{\parbox[c][1.2cm][c]{0.22\textwidth}{\centering Keluaran}}
+  \caption{Contoh Alur Data}
+  \label{fig:contoh-alur-data}
+\end{figure}
+
+\section*{Contoh Tabel}
+\begin{table}[htbp]
+  \centering
+  \caption{Contoh Komponen Sistem}
+  \label{tab:contoh-komponen}
+  \begin{tabular}{ll}
+    \toprule
+    Komponen & Isi yang Perlu Diganti \\
+    \midrule
+    Masukan & Jenis data penelitian \\
+    Proses & Tahapan pengolahan data \\
+    Keluaran & Hasil yang diharapkan \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Contoh Persamaan}
+\begin{equation}
+  T_{\text{total}} = \sum_{i=1}^{n} t_i
+  \label{eq:contoh-total}
+\end{equation}
+
+\clearpage
+\section*{Contoh Listing}
+\begin{lstlisting}[language=Python,caption={Contoh Fungsi Penjumlahan},label={lst:contoh-jumlah}]
+def hitung_total(nilai):
+    return sum(nilai)
+\end{lstlisting}
