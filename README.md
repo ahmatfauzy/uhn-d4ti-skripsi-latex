@@ -33,15 +33,21 @@ Template LaTeX ini membantu menyusun laporan Tugas Akhir sesuai ringkasan pedoma
 
 ## Persiapan dan instalasi
 
-Template menggunakan XeLaTeX, latexmk, Biber, dan paket LaTeX. Pada Ubuntu atau Debian, pasang dependensinya dengan:
+Template menggunakan XeLaTeX, latexmk, Biber, dan paket LaTeX. Pada Ubuntu atau Debian, pasang dependensi build dan alat untuk memasang font dengan:
 
 ~~~sh
 sudo apt update
 sudo apt install latexmk texlive-xetex texlive-latex-extra \
-  texlive-bibtex-extra texlive-lang-other biber
+  texlive-bibtex-extra texlive-lang-other biber cabextract curl fontconfig
 ~~~
 
-Perintah tersebut cukup dijalankan sekali pada komputer atau VPS. Setelah instalasi, buka terminal pada folder proyek ini, yaitu folder yang berisi main.tex.
+Paket tersebut cukup dipasang sekali pada komputer atau VPS. Pasang Times New Roman dan Courier New dengan skrip berikut:
+
+~~~sh
+sudo ./scripts/install-fonts.sh
+~~~
+
+Skrip meminta persetujuan terhadap lisensi Microsoft, mengunduh arsip dari SourceForge, memeriksa checksum arsip dan setiap file font, lalu memasang hanya delapan varian Times New Roman dan Courier New ke sistem. Baca lisensi sebelum menyetujui. File font tidak disimpan atau dibundel di repository. Jika font sudah tersedia, langkah pemasangan ini dapat dilewati. Setelah instalasi, buka terminal pada folder proyek ini, yaitu folder yang berisi main.tex.
 
 ## Build PDF
 
@@ -113,6 +119,8 @@ Ganti petunjuk di berkas yang sesuai pada chapters/:
 | 06-penutup.tex | Kesimpulan dan saran |
 
 Pertahankan perintah chapter dan section yang sudah tersedia, kecuali memang ingin mengubah struktur bab. Judul dan nomor bab/subbab dibuat otomatis.
+
+PDF contoh juga memuat Lampiran B berisi contoh sitasi, gambar dan caption, tabel dan caption, persamaan, serta listing Python. Bagian itu hanya demonstrasi fitur template, bukan isi penelitian. Sebelum naskah final, hapus atau komentari baris <code>\input{appendices/contoh-fitur}</code> di <code>main.tex</code>, lalu isi lampiran sendiri. Hapus juga contoh referensi <code>lamport1994</code> dari <code>bibliography/references.bib</code> jika tidak mengutipnya di naskah.
 
 ## Menulis isi LaTeX
 
@@ -381,7 +389,7 @@ Kendala umum:
 
 ## Catatan format dan batasan
 
-Ukuran kertas A4, margin kiri/atas 4 cm dan kanan/bawah 3 cm, font utama 12 pt, indentasi 1 cm, serta spasi ganda diatur sesuai pedoman. Abstrak, caption, daftar, kutipan panjang, dan pustaka menggunakan aturan spasi khusus. Listing memakai 10 pt sebagaimana pedoman. TeX Gyre Termes dan TeX Gyre Cursor adalah font bebas pengganti Times New Roman dan Courier New; font proprietary tersebut tidak dibundel.
+Ukuran kertas A4, margin kiri/atas 4 cm dan kanan/bawah 3 cm, Times New Roman 12 pt, indentasi 1 cm, serta spasi ganda diatur sesuai pedoman. Listing menggunakan Courier New 10 pt dan spasi tunggal. Abstrak, caption, daftar, kutipan panjang, dan pustaka memakai aturan spasi khusus.
 
 Template menghasilkan PDF. Pedoman lama juga menyebut berkas DOC; konfirmasikan kebutuhan itu kepada program studi karena konversi DOC tidak disediakan. Jurnal Tugas Akhir merupakan dokumen terpisah. Periksa aturan terbaru dari program studi sebelum menyerahkan naskah.
 
