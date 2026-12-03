@@ -391,6 +391,8 @@ Kendala umum:
 
 Ukuran kertas A4, margin kiri/atas 4 cm dan kanan/bawah 3 cm, Times New Roman 12 pt, indentasi 1 cm, serta spasi ganda diatur sesuai pedoman. Listing menggunakan Courier New 10 pt dan spasi tunggal. Abstrak, caption, daftar, kutipan panjang, dan pustaka memakai aturan spasi khusus.
 
+Abstrak memakai spasi tunggal sesuai pedoman. Paragraf halaman pengesahan mengikuti spasi ganda umum; tabel identitas dan tabel Dewan Penguji memakai spasi tunggal dengan jarak antarbaris tambahan agar kolom tanda tangan tetap lega.
+
 Template menghasilkan PDF. Pedoman lama juga menyebut berkas DOC; konfirmasikan kebutuhan itu kepada program studi karena konversi DOC tidak disediakan. Jurnal Tugas Akhir merupakan dokumen terpisah. Periksa aturan terbaru dari program studi sebelum menyerahkan naskah.
 
 ## Lisensi
