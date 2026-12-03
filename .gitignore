@@ -13,4 +13,5 @@
 *.toc
 *.xdv
 *.synctex.gz
-main.pdf
+/main.pdf
+.build/
