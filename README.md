@@ -11,9 +11,9 @@ frontmatter/             sampul, halaman awal, abstrak, daftar
 chapters/                BAB I sampai BAB VI
 appendices/              materi lampiran
 bibliography/             referensi BibLaTeX
-assets/                  aset tambahan naskah
-docs/                     pedoman skripsi
-assets/                   logo Universitas Harkat Negeri
+assets/                  aset tambahan naskah, termasuk logo UHN
+docs/                    pedoman skripsi
+sample/                  PDF contoh hasil kompilasi
 ```
 
 ## Toolchain dan build
@@ -22,14 +22,15 @@ Gunakan XeLaTeX, `latexmk`, Biber, dan paket LaTeX `fontspec`, `geometry`, `sets
 
 ```sh
 sudo apt update
-sudo apt install latexmk texlive-xetex texlive-latex-extra texlive-bibtex-extra biber
+sudo apt install latexmk texlive-xetex texlive-latex-extra texlive-bibtex-extra texlive-lang-other biber
 ```
 
-Kompilasi dari root proyek dengan `make` atau `latexmk -xelatex -interaction=nonstopmode -file-line-error main.tex`. Hasilnya `main.pdf`; bersihkan file build dengan `make clean`.
+Kompilasi dari root proyek dengan `make`. Hasil PDF terbaru selalu disimpan/ditimpa di `sample/main.pdf`; berkas sementara LaTeX berada di `.build/`. `make clean` membersihkan berkas sementara dan mempertahankan PDF contoh terakhir. Build manual: `latexmk -xelatex -interaction=nonstopmode -file-line-error main.tex`.
+
 
 ## Mulai mengisi
 
-1. Isi judul dan field `[ISI ...]` di `config/metadata.tex`. Identitas mahasiswa, prodi, fakultas, universitas, kota, NIM, dan logo sudah diatur di sana.
+1. Isi judul dan field `[ISI ...]` di `config/metadata.tex`. Identitas mahasiswa, prodi, fakultas, universitas, kota, tahun akademik, gelar, NIM, dan logo sudah diatur di sana.
 2. Isi abstrak (maksimum 200 kata, maksimal empat kata kunci) dan kata pengantar di `frontmatter/`.
 3. Tulis materi di berkas BAB I–VI. Tambahkan sitasi dengan `\cite{key}` dan sumber yang benar-benar digunakan di `bibliography/references.bib`.
 4. Untuk lampiran, duplikasi pola `\MulaiLampiran{A}{Judul}` dalam `appendices/lampiran.tex`. Dokumen PDF asli dapat disisipkan dengan `\includepdf`.
@@ -67,7 +68,9 @@ Contoh gambar (letakkan file di `assets/`):
 
 Rujuk di teks dengan `Gambar~\ref{fig:diagram-sistem}`. Untuk tabel, gunakan `table`, `tabular`, `\caption{...}` dan `\label{tab:...}`; letakkan caption tabel sebelum `tabular`. Persamaan bernomor bisa ditulis di lingkungan `equation`, lalu dirujuk dengan `\label` dan `\ref`.
 
-Setelah menulis atau mengubah isi, jalankan `make` dari root proyek. Buka `main.pdf` untuk memeriksa hasil, lalu perbaiki peringatan/error yang dilaporkan kompilator. Jangan mengedit `main.pdf` secara langsung; sumber yang diedit adalah berkas `.tex` dan `.bib`.
+Untuk kutipan langsung yang lebih dari lima baris, gunakan `kutipanpanjang` agar spasinya tunggal. Istilah asing yang belum diserap ke Bahasa Indonesia ditulis miring dengan `\textit{...}`.
+
+Setelah menulis atau mengubah isi, jalankan `make` dari root proyek. Buka `sample/main.pdf` untuk memeriksa hasil, lalu perbaiki peringatan/error yang dilaporkan kompilator. Jangan mengedit PDF secara langsung; sumber yang diedit adalah berkas `.tex` dan `.bib`.
 
 ## Catatan format
 
