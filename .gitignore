@@ -5,10 +5,12 @@
 *.fdb_latexmk
 *.fls
 *.lof
+*.loa
 *.log
 *.lot
 *.out
 *.run.xml
 *.toc
 *.xdv
+*.synctex.gz
 main.pdf
