@@ -41,10 +41,16 @@
 \setlocalecaption{indonesian}{contents}{DAFTAR ISI}
 \newlistof{lampiranentry}{loa}{DAFTAR LAMPIRAN}
 % Keep all preliminary-list headings at the guideline's 12 pt text size.
-\renewcommand{\cfttoctitlefont}{\normalfont\normalsize\bfseries}
-\renewcommand{\cftlottitlefont}{\normalfont\normalsize\bfseries}
-\renewcommand{\cftloftitlefont}{\normalfont\normalsize\bfseries}
-\renewcommand{\cftloatitlefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftlottitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftloftitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftloatitlefont}{\hfill\normalfont\normalsize\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftafterloatitle}{\hfill}
+% Add visible breathing room between contents and appendix-list entries.
+\setlength{\cftbeforesecskip}{0.3em}
+\setlength{\cftbeforelampiranentryskip}{0.5em}
 \newcommand{\entriLampiran}[1]{\addcontentsline{loa}{lampiranentry}{#1}}
 \newcommand{\petunjuk}[1]{%
   \par\noindent\begingroup\raggedright [#1]\par\endgroup
@@ -81,7 +87,7 @@
 \makeatother
 \captionsetup[figure]{justification=centering,singlelinecheck=true}
 \captionsetup[table]{justification=raggedright,singlelinecheck=false}
-\lstset{basicstyle=\ttfamily\fontsize{10}{12}\selectfont,breaklines=true,columns=fullflexible,keepspaces=true}
+\lstset{basicstyle=\ttfamily\setstretch{1}\fontsize{10}{12}\selectfont,breaklines=true,columns=fullflexible,keepspaces=true}
 \setlength{\emergencystretch}{3em}
 
 \AtBeginBibliography{\singlespacing}
