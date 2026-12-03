@@ -1,9 +1,8 @@
 \usepackage[a4paper,left=4cm,top=4cm,right=3cm,bottom=3cm,headheight=15pt,headsep=10pt]{geometry}
 \usepackage{fontspec}
-% Font bebas yang mendekati Times New Roman dan Courier New.
-% Font lisensi proprietary tidak dibundel dalam repo.
-\setmainfont{TeX Gyre Termes}
-\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+% Font Microsoft asli harus tersedia di sistem build.
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}[Scale=MatchLowercase]
 \usepackage[provide=*]{babel}
 \babelprovide[main,import]{indonesian}
 \babelprovide[import]{english}
@@ -47,9 +46,23 @@
 \renewcommand{\cftloftitlefont}{\normalfont\normalsize\bfseries}
 \renewcommand{\cftloatitlefont}{\normalfont\normalsize\bfseries}
 \newcommand{\entriLampiran}[1]{\addcontentsline{loa}{lampiranentry}{#1}}
+\newcommand{\petunjuk}[1]{%
+  \par\noindent\begingroup\raggedright [#1]\par\endgroup
+}
 \newcommand{\MulaiLampiran}[2]{%
   \clearpage\setcounter{page}{1}%
   \renewcommand{\thepage}{#1-\arabic{page}}%
+  \setcounter{section}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
+  \setcounter{equation}{0}%
+  \setcounter{lstlisting}{0}%
+  \renewcommand{\thesection}{#1.\arabic{section}.}%
+  \renewcommand{\thesubsection}{#1.\arabic{section}.\arabic{subsection}.}%
+  \renewcommand{\thefigure}{#1.\arabic{figure}}%
+  \renewcommand{\thetable}{#1.\arabic{table}}%
+  \renewcommand{\theequation}{#1.\arabic{equation}}%
+  \renewcommand{\thelstlisting}{#1.\arabic{lstlisting}}%
   \pagestyle{chapterpages}%
   \phantomsection\chapter*{LAMPIRAN #1: #2}%
   \addcontentsline{toc}{chapter}{LAMPIRAN #1: #2}%
